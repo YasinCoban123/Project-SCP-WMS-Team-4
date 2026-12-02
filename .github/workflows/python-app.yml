@@ -2,9 +2,9 @@ name: Python application
 
 on:
   push:
-    branches: ["main", "CiCD"]
+    branches: ["dev", "CiCD"]
   pull_request:
-    branches: ["main"]
+    branches: ["dev"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
