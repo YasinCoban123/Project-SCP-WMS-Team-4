@@ -41,7 +41,8 @@
 
 
 # Minimaal percentage tests dat moet slagen
-MINIMUM = 80
+# stond eerst op 80 nu op 100 als een gedeelte van het systeem faalt zou het niet passed moeten terug geven
+MINIMUM = 100
 
 
 # Pytest roept deze functie automatisch aan als alle tests klaar zijn
