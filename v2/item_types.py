@@ -30,7 +30,7 @@ def get_item_type(item_type_id: int):
     return item_type
 
 
-@router.post("/v2/item_tyeps/", status_code=201)
+@router.post("/v2/item_types/", status_code=201)
 def create_item_type(item_type: ItemTypeCreate):
     new_id = max(item_types, default=0) +1
     record = {"id": new_id, **item_type.model_dump()}
