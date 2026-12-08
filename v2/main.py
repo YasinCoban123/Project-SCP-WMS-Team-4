@@ -2,8 +2,15 @@ from fastapi import FastAPI
 from item_types import router as item_types_router
 from orders import router as orders_router
 from inventories import router as inventories_router
+from items import router as items_router
+from item_lines import router as item_lines_router
+from item_groups import router as item_groups_router
+
 
 app = FastAPI()
+app.include_router(items_router)
+app.include_router(item_lines_router)
+app.include_router(item_groups_router)
 app.include_router(item_types_router)
 
 app.include_router(orders_router)
