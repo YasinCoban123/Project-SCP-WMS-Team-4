@@ -5,6 +5,8 @@ from inventories import router as inventories_router
 from items import router as items_router
 from item_lines import router as item_lines_router
 from item_groups import router as item_groups_router
+from clients import router as clients_router
+from shipments import router as shipments_router
 
 
 app = FastAPI()
@@ -15,6 +17,8 @@ app.include_router(item_types_router)
 
 app.include_router(orders_router)
 app.include_router(inventories_router)
+app.include_router(clients_router)
+app.include_router(shipments_router)
 
 @app.get("/")
 def home():
