@@ -62,7 +62,7 @@ def test_get_ReturnsItemGroupsWithoutApiKey(_data):
     assert status_code == 401
 
 
-def test_post_ItemGroup999001GetsAddedWithFullBody(_data):
+def test_post_ItemGroup999001GetsAddedAndDeleted(_data):
     url = _data['url'] + 'item_groups'
 
     body = {
@@ -80,6 +80,17 @@ def test_post_ItemGroup999001GetsAddedWithFullBody(_data):
 
     # Verify that the status code is 201 (Created)
     assert status_code == 201
+
+    item_group_id = 999001
+    url = _data['url'] + f'item_groups/{item_group_id}'
+
+    # Send a DELETE request to the API
+    response = requests.delete(url, headers={'API_KEY': _data['api_key']})
+
+    status_code = response.status_code
+
+    # Verify that the status code is 200 (OK)
+    assert status_code == 200
 
 
 def test_post_ItemGroup999002GetsAddedWithHalfBody(_data):
@@ -157,19 +168,6 @@ def test_put_UpdatesItemGroup100000(_data):
 
     # Verify that the status code is 404 (Not Found)
     assert status_code == 404
-
-
-def test_delete_DeletesItemGroup999001(_data):
-    item_group_id = 999001
-    url = _data['url'] + f'item_groups/{item_group_id}'
-
-    # Send a DELETE request to the API
-    response = requests.delete(url, headers={'API_KEY': _data['api_key']})
-
-    status_code = response.status_code
-
-    # Verify that the status code is 200 (OK)
-    assert status_code == 200
 
 
 def test_delete_DeletesItemGroup100000(_data):

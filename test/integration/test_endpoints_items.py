@@ -62,7 +62,7 @@ def test_get_ReturnsItemsWithoutApiKey(_data):
     assert status_code == 401
 
 
-def test_post_Item999001GetsAddedWithFullBody(_data):
+def test_post_Item999001GetsAddedUpdatedInventoryReturnedAndDeleted(_data):
     url = _data['url'] + 'items'
 
     body = {
@@ -94,25 +94,6 @@ def test_post_Item999001GetsAddedWithFullBody(_data):
     # Verify that the status code is 201 (Created)
     assert status_code == 201
 
-
-def test_post_Item999002GetsAddedWithHalfBody(_data):
-    url = _data['url'] + 'items'
-
-    body = {
-        "id": 999002,
-        "name": "Integration Test Item half body",
-    }
-
-    # Send a POST request to the API
-    response = requests.post(url, json=body, headers={'API_KEY': _data['api_key']})
-
-    status_code = response.status_code
-
-    # Verify that the status code is 400 (Bad Request)
-    assert status_code == 400
-
-
-def test_put_UpdatesItem999001WithFullBody(_data):
     item_id = 999001
     url = _data['url'] + f'items/{item_id}'
 
@@ -131,8 +112,6 @@ def test_put_UpdatesItem999001WithFullBody(_data):
     # Verify that the status code is 200 (OK)
     assert status_code == 200
 
-
-def test_put_UpdatesItem999001WithHalfBody(_data):
     item_id = 999001
     url = _data['url'] + f'items/{item_id}'
 
@@ -149,6 +128,54 @@ def test_put_UpdatesItem999001WithHalfBody(_data):
 
     # Verify that the status code is 200 (OK)
     assert status_code == 200
+
+    url = _data['url'] + 'items/999001/inventory'
+
+    # Send a GET request to the API
+    response = requests.get(url, headers={'API_KEY': _data['api_key']})
+
+    status_code = response.status_code
+
+    # Verify that the status code is 200 (OK)
+    assert status_code == 200
+
+    url = _data['url'] + 'items/999001/inventory/totals'
+
+    # Send a GET request to the API
+    response = requests.get(url, headers={'API_KEY': _data['api_key']})
+
+    status_code = response.status_code
+
+    # Verify that the status code is 200 (OK)
+    assert status_code == 200
+
+    item_id = 999001
+    url = _data['url'] + f'items/{item_id}'
+
+    # Send a DELETE request to the API
+    response = requests.delete(url, headers={'API_KEY': _data['api_key']})
+
+    status_code = response.status_code
+
+    # Verify that the status code is 200 (OK)
+    assert status_code == 200
+
+
+def test_post_Item999002GetsAddedWithHalfBody(_data):
+    url = _data['url'] + 'items'
+
+    body = {
+        "id": 999002,
+        "name": "Integration Test Item half body",
+    }
+
+    # Send a POST request to the API
+    response = requests.post(url, json=body, headers={'API_KEY': _data['api_key']})
+
+    status_code = response.status_code
+
+    # Verify that the status code is 400 (Bad Request)
+    assert status_code == 400
 
 
 def test_put_UpdatesItem999999(_data):
@@ -168,43 +195,6 @@ def test_put_UpdatesItem999999(_data):
 
     # Verify that the status code is 404 (Not Found)
     assert status_code == 404
-
-
-def test_get_ReturnsInventoryOfItem999001(_data):
-    url = _data['url'] + 'items/999001/inventory'
-
-    # Send a GET request to the API
-    response = requests.get(url, headers={'API_KEY': _data['api_key']})
-
-    status_code = response.status_code
-
-    # Verify that the status code is 200 (OK)
-    assert status_code == 200
-
-
-def test_get_ReturnsInventoryTotalsOfItem999001(_data):
-    url = _data['url'] + 'items/999001/inventory/totals'
-
-    # Send a GET request to the API
-    response = requests.get(url, headers={'API_KEY': _data['api_key']})
-
-    status_code = response.status_code
-
-    # Verify that the status code is 200 (OK)
-    assert status_code == 200
-
-
-def test_delete_DeletesItem999001(_data):
-    item_id = 999001
-    url = _data['url'] + f'items/{item_id}'
-
-    # Send a DELETE request to the API
-    response = requests.delete(url, headers={'API_KEY': _data['api_key']})
-
-    status_code = response.status_code
-
-    # Verify that the status code is 200 (OK)
-    assert status_code == 200
 
 
 def test_delete_DeletesItem999999(_data):

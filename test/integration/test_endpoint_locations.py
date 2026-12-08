@@ -59,7 +59,7 @@ def test_get_ReturnsLocationsInWarehouse1(_data):
     assert status_code == 200
 
 
-def test_post_Location2016GetsAddedWithFullBody(_data):
+def test_post_Location2016GetsAddedUpdatedAndDeleted(_data):
     url = _data['url'] + 'locations'
 
     body = {
@@ -79,25 +79,6 @@ def test_post_Location2016GetsAddedWithFullBody(_data):
     # Verify that the status code is 201 (Created)
     assert status_code == 201
 
-def test_post_Location2018GetsAddedWithHalfBody(_data):
-    url = _data['url'] + 'locations'
-
-    body = {
-        "id": 2018,
-        "warehouse_id": 1,
-        "code": "VGH-AMB-Z98-R9-B9",
-    }
-
-    # Send a POST request to the API
-    response = requests.post(url, json=body, headers={'API_KEY': _data['api_key']})
-
-    status_code = response.status_code
-
-    # Verify that the status code is 400 (Bad Request)
-    assert status_code == 400
-
-
-def test_put_UpdatesLocation2016WithFullBody(_data):
     location_id = 2016
     url = _data['url'] + f'locations/{location_id}'
 
@@ -118,6 +99,53 @@ def test_put_UpdatesLocation2016WithFullBody(_data):
 
     # Verify that the status code is 200 (OK)
     assert status_code == 200
+
+    location_id = 2016
+    url = _data['url'] + f'locations/{location_id}'
+
+    # Data om de locatie mee te updaten
+    body = {
+        "id": location_id,
+        "warehouse_id": 1,
+        "code": "VGH-AMB-Z99-R9-B9",
+    }
+
+    # Send a PUT request to the API
+    response = requests.put(url, json=body, headers={'API_KEY': _data['api_key']})
+
+    status_code = response.status_code
+
+    # Verify that the status code is 400 (Bad Request)
+    assert status_code == 400
+
+    location_id = 2016
+    url = _data['url'] + f'locations/{location_id}'
+
+    # Send a DELETE request to the API
+    response = requests.delete(url, headers={'API_KEY': _data['api_key']})
+
+    status_code = response.status_code
+
+    # Verify that the status code is 200 (OK)
+    assert status_code == 200
+
+def test_post_Location2018GetsAddedWithHalfBody(_data):
+    url = _data['url'] + 'locations'
+
+    body = {
+        "id": 2018,
+        "warehouse_id": 1,
+        "code": "VGH-AMB-Z98-R9-B9",
+    }
+
+    # Send a POST request to the API
+    response = requests.post(url, json=body, headers={'API_KEY': _data['api_key']})
+
+    status_code = response.status_code
+
+    # Verify that the status code is 400 (Bad Request)
+    assert status_code == 400
+
 
 def test_put_UpdatesNonExistentLocation1000WithFullBody(_data):
     location_id = 10000
@@ -141,37 +169,6 @@ def test_put_UpdatesNonExistentLocation1000WithFullBody(_data):
     # Verify that the status code is 404 (Not Found)
     assert status_code == 404
 
-def test_put_UpdatesLocation2016WithHalfBody(_data):
-    location_id = 2016
-    url = _data['url'] + f'locations/{location_id}'
-
-    # Data om de locatie mee te updaten
-    body = {
-        "id": location_id,
-        "warehouse_id": 1,
-        "code": "VGH-AMB-Z99-R9-B9",
-    }
-
-    # Send a PUT request to the API
-    response = requests.put(url, json=body, headers={'API_KEY': _data['api_key']})
-
-    status_code = response.status_code
-
-    # Verify that the status code is 400 (Bad Request)
-    assert status_code == 400
-
-
-def test_delete_DeletesLocation2016(_data):
-    location_id = 2016
-    url = _data['url'] + f'locations/{location_id}'
-
-    # Send a DELETE request to the API
-    response = requests.delete(url, headers={'API_KEY': _data['api_key']})
-
-    status_code = response.status_code
-
-    # Verify that the status code is 200 (OK)
-    assert status_code == 200
 
 def test_delete_DeletesNonExistentLocation10000(_data):
     location_id = 10000
