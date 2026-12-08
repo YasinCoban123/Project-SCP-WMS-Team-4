@@ -92,7 +92,7 @@ def test_get_without_api_key(_data):
 
 
 # POST
-def test_post_item_type(_data):
+def test_post_item_type_can_be_updated_and_deleted(_data):
     url = _data["url"] + "item_types"
 
     body = {
@@ -111,10 +111,6 @@ def test_post_item_type(_data):
 
     assert status_code == 201
 
-# PUT
-
-
-def test_put_item_type(_data):
     item_type_id = 9999
     url = _data["url"] + f"item_types/{item_type_id}"
 
@@ -134,8 +130,6 @@ def test_put_item_type(_data):
 
     assert status_code == 200
 
-
-def test_delete_item_type(_data):
     item_type_id = 9999
     url = _data["url"] + f"item_types/{item_type_id}"
 

@@ -59,7 +59,7 @@ def test_get_order_with_letters(_data):
     assert status_code == 400
 
 
-def test_post_order(_data):
+def test_post_order_can_be_updated_and_deleted(_data):
     url = _data["url"] + "orders"
 
     body = {
@@ -92,8 +92,6 @@ def test_post_order(_data):
 
     assert status_code == 201
 
-
-def test_put_order(_data):
     order_id = 9999
     url = _data["url"] + f"orders/{order_id}"
 
@@ -127,8 +125,6 @@ def test_put_order(_data):
 
     assert status_code == 200
 
-
-def test_delete_order(_data):
     order_id = 9999
     url = _data["url"] + f"orders/{order_id}"
 
