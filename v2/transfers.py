@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict
 from fastapi import APIRouter, HTTPException
 from datetime import datetime, timezone
 
-from .locations import locations
+from locations import locations
 
 
 class TransferStatus(str, Enum):
