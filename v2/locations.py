@@ -2,7 +2,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from fastapi import APIRouter, HTTPException
 from datetime import datetime, timezone
 
-from .warehouses import warehouses
+from warehouses import warehouses
 
 
 class LocationCreate(BaseModel):
