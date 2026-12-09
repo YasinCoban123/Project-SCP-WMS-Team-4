@@ -1,8 +1,8 @@
 from pydantic import BaseModel, ConfigDict, Field
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from datetime import datetime, timezone
 
-from warehouses import warehouses
+from warehouses import DB_NAME
 
 
 class LocationCreate(BaseModel):
@@ -18,8 +18,11 @@ router = APIRouter()
 locations = {}
 
 
-def ensure_warehouse_exists(warehouse_id: int):
-    if warehouse_id not in warehouses:
+async def ensure_warehouse_exists(request: Request, warehouse_id: int):
+    db = request.app.mongodb_client[DB_NAME]
+    warehouse = await db["warehouses"].find_one({"id": warehouse_id})
+
+    if warehouse is None:
         raise HTTPException(status_code=404, detail="Warehouse not found")
 
 
@@ -39,8 +42,8 @@ def get_location(location_id: int):
 
 
 @router.post("/v2/locations", status_code=201)
-def create_location(location: LocationCreate):
-    ensure_warehouse_exists(location.warehouse_id)
+async def create_location(location: LocationCreate, request: Request):
+    await ensure_warehouse_exists(request, location.warehouse_id)
 
     new_id = max(locations, default=0) + 1
     now = datetime.now(timezone.utc)
@@ -57,13 +60,15 @@ def create_location(location: LocationCreate):
 
 
 @router.put("/v2/locations/{location_id}")
-def update_location(location_id: int, location: LocationCreate):
+async def update_location(
+    location_id: int, location: LocationCreate, request: Request
+):
     existing_location = locations.get(location_id)
 
     if existing_location is None:
         raise HTTPException(status_code=404, detail="Location not found")
 
-    ensure_warehouse_exists(location.warehouse_id)
+    await ensure_warehouse_exists(request, location.warehouse_id)
 
     existing_location.update(location.model_dump())
     existing_location["updated_at"] = datetime.now(timezone.utc)
