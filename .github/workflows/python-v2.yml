@@ -2,7 +2,7 @@ name: Python v2
 
 on:
   push:
-    branches: ["dev, covrapport"]
+    branches: ["dev"]
   pull_request:
     branches: ["dev"]
 
