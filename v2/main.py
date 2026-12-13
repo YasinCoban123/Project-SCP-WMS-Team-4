@@ -1,4 +1,8 @@
-from fastapi import FastAPI 
+from fastapi import FastAPI
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
 from item_types import router as item_types_router
 from orders import router as orders_router
 from inventories import router as inventories_router
@@ -12,7 +16,17 @@ from locations import router as locations_router
 from transfers import router as transfers_router
 
 
-app = FastAPI()
+app = FastAPI(swagger_ui_parameters={"persistAuthorization": True})
+
+
+# Net als v1,  foute invoer geeft 400
+# in plaats van de standaard 422 van FastAPI
+# dit is omdat we onze oude integration tests nog steeds willen laten werken
+@app.exception_handler(RequestValidationError)
+def bad_request(request, error):
+    return JSONResponse(status_code=400, content={"detail": jsonable_encoder(error.errors())})
+
+
 app.include_router(items_router)
 app.include_router(item_lines_router)
 app.include_router(item_groups_router)
