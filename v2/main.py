@@ -10,6 +10,7 @@ from items import router as items_router
 from item_lines import router as item_lines_router
 from item_groups import router as item_groups_router
 from clients import router as clients_router
+from suppliers import router as suppliers_router
 from shipments import router as shipments_router
 from warehouses import router as warehouses_router
 from locations import router as locations_router
@@ -35,6 +36,7 @@ app.include_router(item_types_router)
 app.include_router(orders_router)
 app.include_router(inventories_router)
 app.include_router(clients_router)
+app.include_router(suppliers_router)
 app.include_router(shipments_router)
 
 app.include_router(warehouses_router)

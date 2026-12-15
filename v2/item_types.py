@@ -65,7 +65,8 @@ def get_items_for_item_type(item_type_id: int):
     if item_types.get_item_type(item_type_id) is None:
         raise HTTPException(status_code=404, detail="Item type not found")
     # In v1 is dit items.get_items_for_item_type(), verplaats het als items naar Mongo gaat
-    return list(db["items"].find({"item_type_id": item_type_id}, {"_id": 0}))
+    # Net als in v1 geeft dit alleen de id's van de items terug
+    return [item["id"] for item in db["items"].find({"item_type_id": item_type_id}, {"_id": 0, "id": 1})]
 
 
 @router.post("/v2/item_types", status_code=201)
