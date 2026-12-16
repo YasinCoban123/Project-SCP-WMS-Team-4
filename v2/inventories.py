@@ -7,6 +7,7 @@ from pydantic import BaseModel
 class InventoryCreate(BaseModel):
     item_id: int
     location_id: int
+    minimum_stock: int = 10
     quantity_on_hand: int
     quantity_expected: int
     quantity_ordered: int

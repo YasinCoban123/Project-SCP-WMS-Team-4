@@ -15,6 +15,7 @@ from shipments import router as shipments_router
 from warehouses import router as warehouses_router
 from locations import router as locations_router
 from transfers import router as transfers_router
+from replenishment import router as replenishment_router
 
 
 app = FastAPI(swagger_ui_parameters={"persistAuthorization": True})
@@ -42,6 +43,7 @@ app.include_router(shipments_router)
 app.include_router(warehouses_router)
 app.include_router(locations_router)
 app.include_router(transfers_router)
+app.include_router(replenishment_router)
 
 @app.get("/")
 def home():
