@@ -137,6 +137,20 @@ jobs:
       #     path: |
       #       v2/report.xml
       #       v2/server.log
+
+  analyze-failure:
+    runs-on: ubuntu-latest
+    needs: [build, api-test]
+    if: failure()
+    permissions:
+      actions: read
+      pull-requests: write
+    steps:
+      - uses: SKCloudOps/ai-faillog-lens@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          enable-ai: false
+              
     
   coverage:
     needs: [audit, bandit, lint]
