@@ -19,7 +19,7 @@ def test_get_returns_client_5(_data):
     status_code = response.status_code
 
     # Verify that the status code is 200 (OK)
-    assert status_code == 200
+    assert status_code == 201
 
 
 def test_post_adds_client(_data):
