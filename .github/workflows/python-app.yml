@@ -2,7 +2,7 @@ name: Python application
 
 on:
   push:
-    branches: ["dev", "CiCD", "Pipeline-failure-message"]
+    branches: ["dev", "CiCD"]
   pull_request:
     branches: ["dev"]
 
